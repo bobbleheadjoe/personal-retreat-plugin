@@ -1,0 +1,8 @@
+node_modules/
+main.js
+dist/
+test/
+data.json
+.DS_Store
+screenshots/*
+!screenshots/04-wheel-of-life.png

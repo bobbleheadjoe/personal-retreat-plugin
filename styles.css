@@ -1,0 +1,1070 @@
+/* Personal Retreat. Uses the theme's own colors and sizes (plus the Practical PKM purple-to-blue for progress),
+   and never sets text below the theme's small UI size. */
+
+.pr-view.view-content {
+	padding: 0;
+	overflow: auto;
+	container-type: inline-size;
+	container-name: pr;
+}
+
+.pr-root {
+	box-sizing: border-box;
+	height: 100%;
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 12px 28px 36px;
+	display: flex;
+	flex-direction: column;
+}
+
+.pr-root .is-hidden {
+	display: none !important;
+}
+
+.pr-gradient {
+	background: linear-gradient(135deg, #c322ff 0%, #2469ff 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.pr-caps {
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--text-muted);
+}
+
+.pr-quiet,
+.pr-quiet-text {
+	color: var(--text-faint);
+	font-size: var(--font-ui-small);
+}
+
+a.pr-quiet:hover {
+	color: var(--text-muted);
+}
+
+.pr-link {
+	background: none !important;
+	box-shadow: none !important;
+	border: none;
+	padding: 0;
+	height: auto;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	cursor: pointer;
+}
+
+.pr-link:hover {
+	color: var(--text-normal);
+}
+
+.pr-danger {
+	color: var(--text-error);
+}
+
+/* ---------- centered screens: start, welcome back, break, end ---------- */
+
+.pr-center {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	gap: 14px;
+}
+
+.pr-center h1 {
+	margin: 0;
+	font-size: var(--h1-size);
+	line-height: 1.15;
+}
+
+.pr-center > p {
+	margin: 0;
+	max-width: 660px;
+	color: var(--text-muted);
+	line-height: 1.55;
+}
+
+.pr-eyebrow {
+	background: linear-gradient(135deg, #c322ff 0%, #2469ff 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-bold);
+	text-transform: uppercase;
+	letter-spacing: 0.18em;
+}
+
+.pr-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+}
+
+.pr-overview {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px 32px;
+	width: min(640px, 100%);
+	text-align: left;
+}
+
+.pr-overview-row {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+}
+
+.pr-overview-num {
+	width: 1.2em;
+	font-weight: var(--font-bold);
+	color: #8f4dff;
+}
+
+.pr-overview-title {
+	flex: 1;
+}
+
+.pr-overview-time {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	white-space: nowrap;
+}
+
+.pr-quarter {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+}
+
+.pr-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	max-width: 480px;
+	padding: 16px 22px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-l);
+}
+
+.pr-card h3 {
+	margin: 0;
+}
+
+.pr-card p {
+	margin: 0;
+	color: var(--text-muted);
+	line-height: 1.5;
+}
+
+.pr-notelink {
+	color: var(--text-accent);
+	font-size: inherit;
+}
+
+/* ---------- a step's screen ---------- */
+
+.pr-screen {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.pr-progress-text {
+	display: flex;
+	justify-content: space-between;
+	font-size: var(--font-ui-small);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--text-muted);
+}
+
+.pr-segments {
+	display: grid;
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+	gap: 4px;
+	margin-top: 6px;
+}
+
+.pr-root button.pr-segment {
+	height: 24px;
+	padding: 0 6px;
+	border: none;
+	border-radius: 999px;
+	box-shadow: none;
+	background: var(--background-modifier-border);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: block;
+	cursor: pointer;
+}
+
+.pr-root button.pr-segment.is-done,
+.pr-root button.pr-segment.is-current {
+	color: #fff;
+}
+
+.pr-root button.pr-segment.is-current:not(.is-done) {
+	opacity: 0.6;
+}
+
+.pr-root button.pr-segment:disabled {
+	cursor: default;
+	opacity: 1;
+}
+
+.pr-titlerow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-top: 2px;
+}
+
+.pr-title {
+	margin: 0;
+	font-size: var(--h2-size);
+	line-height: 1.2;
+}
+
+.pr-prompt {
+	color: var(--text-muted);
+	line-height: 1.5;
+	font-size: var(--font-ui-medium);
+	margin-top: -2px;
+}
+
+.pr-body {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.pr-label {
+	margin: 0;
+	font-size: var(--h4-size);
+	line-height: 1.3;
+}
+
+.pr-help {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	line-height: 1.45;
+}
+
+.pr-italic {
+	font-style: italic;
+}
+
+.pr-root .pr-input {
+	width: 100%;
+	font-size: var(--font-text-size);
+	line-height: 1.5;
+	padding: 8px 12px;
+}
+
+.pr-root textarea.pr-input {
+	flex: 1;
+	min-height: 5.5em;
+	resize: none;
+}
+
+.pr-root textarea.pr-input.pr-short {
+	flex: 0 0 auto;
+	min-height: 0;
+}
+
+.pr-two {
+	flex: 1;
+	min-height: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 24px;
+}
+
+.pr-one {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.pr-col {
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.pr-side {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	align-self: start;
+}
+
+.pr-foot {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding-top: 10px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.pr-keys {
+	flex: 1;
+	text-align: center;
+	color: var(--text-faint);
+	font-size: var(--font-ui-small);
+}
+
+/* Step 1: core values */
+.pr-values {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 2px;
+}
+
+.pr-value-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.pr-remove {
+	flex: none;
+}
+
+.pr-add {
+	align-self: flex-start;
+}
+
+/* Step 2: journal */
+.pr-two:has(.pr-watch) {
+	grid-template-columns: 320px minmax(0, 1fr);
+}
+
+.pr-watch ul {
+	list-style: none;
+	margin: 10px 0 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.pr-watch li {
+	display: flex;
+	gap: 10px;
+	line-height: 1.45;
+}
+
+.pr-arrow {
+	font-weight: var(--font-bold);
+	color: #8f4dff;
+}
+
+/* Step 4: Wheel of Life */
+.pr-two-wheel {
+	grid-template-columns: minmax(0, 1fr) 400px;
+}
+
+.pr-area-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.pr-dot {
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	flex: none;
+}
+
+.pr-root input.pr-area-name {
+	flex: 1;
+	font-size: var(--h4-size);
+	font-weight: var(--font-semibold);
+	background: transparent;
+	border: 1px solid transparent;
+	box-shadow: none;
+	padding: 2px 6px;
+	height: auto;
+}
+
+.pr-root input.pr-area-name:hover {
+	border-color: var(--background-modifier-border);
+}
+
+.pr-root input.pr-area-name:focus {
+	border-color: var(--interactive-accent);
+}
+
+.pr-scores {
+	display: grid;
+	grid-template-columns: repeat(10, minmax(0, 1fr));
+	gap: 5px;
+}
+
+.pr-root button.pr-score {
+	height: 38px;
+	padding: 0;
+	font-size: var(--font-ui-medium);
+	font-variant-numeric: tabular-nums;
+}
+
+.pr-root button.pr-score.is-active {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.pr-chart svg {
+	display: block;
+	overflow: visible;
+}
+
+/* Step 7: goals */
+.pr-two-goal {
+	grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+.pr-lowest {
+	padding: 12px 14px;
+	border-radius: var(--radius-l);
+	background: var(--background-secondary);
+	gap: 8px;
+}
+
+.pr-low {
+	padding: 8px 10px;
+	border-radius: var(--radius-m);
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-primary);
+}
+
+.pr-low-top {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.pr-low-name {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: var(--font-semibold);
+}
+
+.pr-low-score {
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-larger);
+	font-weight: var(--font-bold);
+	font-variant-numeric: tabular-nums;
+}
+
+.pr-low-notes {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* Step 8: the week */
+.pr-week-notes {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.pr-week-notes textarea.pr-input {
+	flex: none;
+	min-height: 0;
+}
+
+/* Two columns become one in a narrow pane: stacked at full size, and the pane scrolls. */
+@container pr (max-width: 760px) {
+	.pr-two,
+	.pr-two-wheel,
+	.pr-two-goal,
+	.pr-two:has(.pr-watch) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.pr-body,
+	.pr-two,
+	.pr-col,
+	.pr-one {
+		min-height: auto;
+	}
+	.pr-overview {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ---------- timer ---------- */
+
+.pr-timer {
+	position: relative;
+	flex: none;
+}
+
+.pr-root button.pr-timer-ring {
+	position: relative;
+	width: 50px;
+	height: 50px;
+	padding: 0;
+	border-radius: 50%;
+	background: transparent;
+	box-shadow: none;
+}
+
+.pr-timer-ring svg {
+	display: block;
+}
+
+.pr-timer-track {
+	stroke: var(--background-modifier-border);
+}
+
+.pr-timer-progress {
+	transition: stroke-dashoffset 400ms linear;
+}
+
+.pr-timer-center {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	font-variant-numeric: tabular-nums;
+	color: var(--text-normal);
+}
+
+.pr-timer[data-status="paused"] .pr-timer-center {
+	color: var(--text-muted);
+}
+
+.pr-timer[data-status="finished"] .pr-timer-center {
+	color: #c322ff;
+}
+
+.pr-timer-pop {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	z-index: 20;
+	min-width: 240px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-l);
+	background: var(--background-primary);
+	box-shadow: var(--shadow-l);
+}
+
+.pr-timer-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.pr-timer-state {
+	font-size: var(--font-ui-small);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--text-muted);
+}
+
+.pr-timer-time {
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-large);
+	font-weight: var(--font-semibold);
+	font-variant-numeric: tabular-nums;
+}
+
+.pr-timer-buttons {
+	display: flex;
+	gap: 8px;
+}
+
+.pr-timer-buttons button {
+	flex: 1;
+}
+
+/* ---------- the week calendar ---------- */
+
+.pr-cal {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.pr-cal-bar {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 10px;
+}
+
+.pr-cal-bar-label {
+	font-size: var(--font-ui-small);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--text-muted);
+}
+
+.pr-cal-swatches {
+	display: flex;
+	gap: 6px;
+}
+
+.pr-root button.pr-swatch,
+.pr-cal-blockbar button.pr-swatch {
+	width: 22px;
+	height: 22px;
+	min-width: 0;
+	padding: 0;
+	border-radius: 50%;
+	border: 2px solid;
+	box-shadow: none;
+}
+
+.pr-root button.pr-swatch.is-active,
+.pr-cal-blockbar button.pr-swatch.is-active {
+	outline: 2px solid var(--text-normal);
+	outline-offset: 2px;
+}
+
+.pr-cal-extra {
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.pr-copied:empty {
+	display: none;
+}
+
+.pr-cal-gear {
+	font-size: var(--font-ui-medium);
+}
+
+.pr-cal-tabs {
+	display: none;
+	gap: 4px;
+}
+
+.pr-cal-tabs.is-shown {
+	display: flex;
+}
+
+.pr-cal-tab {
+	flex: 1;
+	position: relative;
+	font-size: var(--font-ui-small);
+}
+
+/* Seven day tabs fit a phone-width calendar: a tab may be as narrow as its name (they used to run off the side). */
+.pr-root button.pr-cal-tab {
+	min-width: 0;
+	padding-left: 4px;
+	padding-right: 4px;
+}
+
+.pr-cal-tab.is-active {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.pr-cal-tab-dot {
+	position: absolute;
+	bottom: 3px;
+	left: 50%;
+	width: 4px;
+	height: 4px;
+	margin-left: -2px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.pr-cal-frame {
+	flex: 1;
+	min-height: 120px;
+	overflow: auto;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	background: var(--background-secondary);
+}
+
+.pr-cal-grid {
+	display: grid;
+	user-select: none;
+}
+
+.pr-cal-corner,
+.pr-cal-head {
+	position: sticky;
+	top: 0;
+	z-index: 3;
+	background: var(--background-secondary);
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.pr-cal-head {
+	border-left: 1px solid var(--background-modifier-border);
+	padding: 4px 4px 2px;
+	text-align: center;
+	min-width: 0;
+}
+
+.pr-cal-dayname {
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--text-muted);
+}
+
+/* A day's theme wraps instead of being cut: the wrapper's hidden copy of the text gives the field its height.
+   The padding keeps a one-line theme exactly where the old one-line field put it (the header row is as tall as before). */
+.pr-cal-themewrap {
+	display: grid;
+	padding: 2.5px 0 0.75px;
+}
+
+.pr-cal-themewrap::after {
+	content: attr(data-value) " ";
+	visibility: hidden;
+	white-space: pre-wrap;
+}
+
+.pr-cal-themewrap::after,
+.pr-root textarea.pr-cal-theme {
+	grid-area: 1 / 1 / 2 / 2;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: none;
+	font-family: inherit;
+	font-size: var(--font-ui-small);
+	line-height: 1.25;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+.pr-root textarea.pr-cal-theme,
+.pr-root textarea.pr-cal-theme:hover,
+.pr-root textarea.pr-cal-theme:focus,
+.pr-root textarea.pr-cal-theme:focus-visible {
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	outline: none;
+	background: transparent;
+	color: var(--text-normal);
+	resize: none;
+	overflow: hidden;
+}
+
+.pr-root textarea.pr-cal-theme::placeholder {
+	color: var(--text-faint);
+}
+
+.pr-cal-gutter {
+	position: relative;
+}
+
+.pr-cal-hour {
+	position: absolute;
+	left: 0;
+	right: 6px;
+	text-align: right;
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+	line-height: 1;
+}
+
+.pr-cal-col {
+	position: relative;
+	overflow: hidden;
+	border-left: 1px solid var(--background-modifier-border);
+	touch-action: none;
+	cursor: crosshair;
+}
+
+.pr-cal-line {
+	position: absolute;
+	left: 0;
+	right: 0;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.pr-cal-block {
+	position: absolute;
+	left: 2px;
+	right: 2px;
+	z-index: 1;
+	overflow: hidden;
+	padding: 1px 4px;
+	border-left: 3px solid;
+	border-radius: 4px;
+	font-size: var(--font-ui-small);
+	line-height: 1.25;
+	cursor: grab;
+}
+
+.pr-cal-block.is-moving {
+	cursor: grabbing;
+	opacity: 0.85;
+}
+
+.pr-cal-block.is-editing {
+	cursor: text;
+	box-shadow: 0 0 0 2px var(--interactive-accent);
+	z-index: 2;
+}
+
+/* A name wraps onto more lines instead of being cut. Only when a block is too short for the whole name
+   does the calendar clamp it to the lines that fit (--lines, set from the block's measured height). */
+.pr-cal-label {
+	font-weight: var(--font-semibold);
+	color: var(--text-normal);
+	overflow-wrap: anywhere;
+}
+
+.pr-cal-label.is-clamped {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: var(--lines, 1);
+	overflow: hidden;
+}
+
+.pr-cal-label.is-empty {
+	font-weight: var(--font-normal);
+	color: var(--text-muted);
+}
+
+.pr-cal-time {
+	color: var(--text-muted);
+}
+
+/* No room under the name: the time is still in the block's tooltip. */
+.pr-cal-time.is-hidden {
+	display: none;
+}
+
+.pr-root input.pr-cal-label-input {
+	width: 100%;
+	height: auto;
+	padding: 0;
+	border: none;
+	box-shadow: none;
+	background: transparent;
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	color: var(--text-normal);
+}
+
+.pr-cal-grip {
+	position: absolute;
+	left: 0;
+	right: 0;
+	z-index: 2;
+	cursor: ns-resize;
+}
+
+.pr-cal-grip.is-top {
+	top: 0;
+}
+
+.pr-cal-grip.is-bottom {
+	bottom: 0;
+}
+
+.pr-cal-preview {
+	position: absolute;
+	left: 2px;
+	right: 2px;
+	z-index: 2;
+	border: 1px dashed;
+	border-radius: 4px;
+	pointer-events: none;
+}
+
+.pr-cal-empty {
+	display: none;
+	text-align: center;
+	font-style: italic;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.pr-cal-empty.is-shown {
+	display: block;
+}
+
+/* Placed inside the calendar, never the window: a pane has `contain: strict`, so a fixed bar would be placed
+   from the pane and cut at its edge. On a narrow calendar the buttons wrap onto a second row. */
+.pr-cal-blockbar {
+	position: absolute;
+	z-index: 30;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	box-sizing: border-box;
+	width: max-content;
+	max-width: 100%;
+	padding: 6px 10px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 20px;
+	background: var(--background-primary);
+	box-shadow: var(--shadow-l);
+}
+
+.pr-cal-sep {
+	width: 1px;
+	height: 20px;
+	background: var(--background-modifier-border);
+}
+
+.pr-cal-blockbar button.pr-cal-barbtn {
+	height: 26px;
+	padding: 0 8px;
+	box-shadow: none;
+	font-size: var(--font-ui-small);
+}
+
+.pr-cal-blockbar button.pr-cal-barbtn.mod-warning {
+	color: var(--text-error);
+	background: transparent;
+}
+
+.pr-cal-range {
+	position: absolute;
+	right: 0;
+	z-index: 30;
+	width: 250px;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 10px;
+	padding: 14px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-l);
+	background: var(--background-primary);
+	box-shadow: var(--shadow-l);
+}
+
+.pr-cal-range-title {
+	font-size: var(--font-ui-small);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--text-muted);
+}
+
+.pr-cal-range-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.pr-cal-range .pr-link {
+	text-align: left;
+	text-transform: none;
+	letter-spacing: 0;
+	text-decoration: underline;
+}
+
+/* ---------- the chart in the note ---------- */
+
+.pr-wheel-block {
+	overflow-x: auto;
+	margin: 4px 0 12px;
+}
+
+.pr-wheel {
+	display: block;
+	max-width: none;
+	margin: 0 auto;
+}
+
+.pr-wheel-grid {
+	fill: none;
+	stroke: var(--background-modifier-border);
+	stroke-width: 1;
+}
+
+.pr-wheel-slice {
+	stroke-width: 1.5;
+}
+
+.pr-wheel-slice.is-current {
+	stroke-width: 3;
+}
+
+.pr-wheel-label {
+	fill: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.pr-wheel-block .pr-wheel-label {
+	font-size: var(--font-ui-medium);
+}
+
+.pr-wheel-label.is-current {
+	fill: var(--text-normal);
+	font-weight: var(--font-semibold);
+}
+
+.pr-wheel-score {
+	fill: var(--text-normal);
+	font-weight: var(--font-semibold);
+}
+
+.pr-wheel-hint {
+	text-align: center;
+	color: var(--text-muted);
+}
