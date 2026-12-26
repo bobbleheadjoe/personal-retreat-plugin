@@ -558,6 +558,10 @@ a.pr-quiet:hover {
 	transition: stroke-dashoffset 400ms linear;
 }
 
+.pr-timer-progress.is-stopped {
+	display: none;
+}
+
 .pr-timer-center {
 	position: absolute;
 	inset: 0;
@@ -736,7 +740,12 @@ a.pr-quiet:hover {
 
 .pr-cal-grid {
 	display: grid;
+	grid-template-columns: 56px repeat(7, minmax(64px, 1fr));
 	user-select: none;
+}
+
+.pr-cal-grid.is-single {
+	grid-template-columns: 56px minmax(0, 1fr);
 }
 
 .pr-cal-corner,

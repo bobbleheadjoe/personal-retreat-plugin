@@ -27,10 +27,10 @@ export default class PersonalRetreatPlugin extends Plugin {
 		this.registerEvent(this.app.vault.on("rename", (f, old) => this.renamed(f, old)));
 	}
 
-	async onunload() {
+	onunload() {
 		if (this.saveTimer !== null) {
 			window.clearTimeout(this.saveTimer);
-			await this.saveData(this.data);
+			void this.saveData(this.data);
 		}
 	}
 

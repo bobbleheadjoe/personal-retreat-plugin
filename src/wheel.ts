@@ -22,7 +22,7 @@ export const areaColor = (i: number): string => PALETTE[i % PALETTE.length][1];
 const NS = "http://www.w3.org/2000/svg";
 
 function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, parent: Element): SVGElementTagNameMap[K] {
-	const e = document.createElementNS(NS, tag);
+	const e = parent.doc.createElementNS(NS, tag);
 	for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
 	parent.appendChild(e);
 	return e;

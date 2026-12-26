@@ -43,7 +43,7 @@ const CIRC = 2 * Math.PI * RADIUS;
 const NS = "http://www.w3.org/2000/svg";
 
 const svgEl = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, parent: Element) => {
-	const e = document.createElementNS(NS, tag);
+	const e = parent.doc.createElementNS(NS, tag);
 	for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
 	parent.appendChild(e);
 	return e;
@@ -125,7 +125,7 @@ export class TimerRing {
 		const elapsed = Math.max(0, this.totalSec - Math.max(0, remaining));
 		const progress = status === "stopped" ? 0 : Math.min(1, elapsed / this.totalSec);
 		this.progress.setAttribute("stroke-dashoffset", String(CIRC * (1 - progress)));
-		this.progress.style.display = status === "stopped" ? "none" : "";
+		this.progress.classList.toggle("is-stopped", status === "stopped");
 		const label =
 			status === "stopped"
 				? `Start ${fmtDuration(this.durationMin)} timer for this step`
@@ -146,18 +146,23 @@ export class TimerRing {
 		if (this.pop) this.fillPop();
 	}
 
+	/** The document the open pop-up listens on, so its listeners come off the same one. */
+	private popDoc: Document | null = null;
+
 	private open() {
 		this.pop = this.el.createDiv("pr-timer-pop");
 		this.fillPop();
-		document.addEventListener("pointerdown", this.outside, true);
-		document.addEventListener("keydown", this.key, true);
+		this.popDoc = this.el.doc;
+		this.popDoc.addEventListener("pointerdown", this.outside, true);
+		this.popDoc.addEventListener("keydown", this.key, true);
 	}
 
 	close() {
 		this.pop?.remove();
 		this.pop = null;
-		document.removeEventListener("pointerdown", this.outside, true);
-		document.removeEventListener("keydown", this.key, true);
+		this.popDoc?.removeEventListener("pointerdown", this.outside, true);
+		this.popDoc?.removeEventListener("keydown", this.key, true);
+		this.popDoc = null;
 	}
 
 	private popState = "";

@@ -35,6 +35,7 @@ import { TimerRing } from "./timer";
 import { Embedded, FOLDER, createEmbedded, createRetreatNote, findRetreatNote, linkedNote } from "./vault";
 import { SIDE_WHEEL, areaColor, drawWheel } from "./wheel";
 import { buildIdealWeekMarkdown, parseIdealWeek } from "./week";
+import { later } from "./later";
 
 export const VIEW_TYPE = "personal-retreat";
 
@@ -418,10 +419,10 @@ export class RetreatView extends ItemView {
 		next.addEventListener("click", () => void this.go(1));
 
 		window.setTimeout(() => {
-			const first = body.querySelector<HTMLElement>("textarea, input[type=text]:not(.pr-area-name)");
+			const first = body.querySelector<HTMLTextAreaElement | HTMLInputElement>("textarea, input[type=text]:not(.pr-area-name)");
 			if (first && part.kind !== "week") {
 				first.focus();
-				if (first instanceof HTMLTextAreaElement || first instanceof HTMLInputElement) first.setSelectionRange(first.value.length, first.value.length);
+				first.setSelectionRange(first.value.length, first.value.length);
 			}
 		}, 0);
 	}
@@ -876,19 +877,21 @@ export class RetreatView extends ItemView {
 			toggle.setText(open ? "− Hide notes" : "+ Add notes");
 			if (open) t.focus();
 		});
-		copy.addEventListener("click", async () => {
-			const md = buildIdealWeekMarkdown(this.data.week.blocks, this.data.week.dayThemes);
-			if (!md) {
-				status.setText("Add a block first");
-				return;
-			}
-			try {
-				await navigator.clipboard.writeText(md);
-				status.setText("Copied ✓");
-			} catch {
-				status.setText("Couldn't copy");
-			}
-			window.setTimeout(() => status.setText(""), 2500);
+		copy.addEventListener("click", () => {
+			later(async () => {
+				const md = buildIdealWeekMarkdown(this.data.week.blocks, this.data.week.dayThemes);
+				if (!md) {
+					status.setText("Add a block first");
+					return;
+				}
+				try {
+					await navigator.clipboard.writeText(md);
+					status.setText("Copied ✓");
+				} catch {
+					status.setText("Couldn't copy");
+				}
+				window.setTimeout(() => status.setText(""), 2500);
+			});
 		});
 		this.collect = () => this.flushWeek();
 	}

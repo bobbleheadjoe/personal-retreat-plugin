@@ -44,6 +44,8 @@ export class WeekCalendar {
 	private ro: ResizeObserver;
 	private scrolled = false;
 	readonly slotH: number;
+	/** The document of the window the calendar was made in, so its listeners come off the same one. */
+	private doc: Document;
 
 	constructor(
 		parent: HTMLElement,
@@ -56,8 +58,9 @@ export class WeekCalendar {
 		window.addEventListener("pointermove", this.onMove);
 		window.addEventListener("pointerup", this.onUp);
 		window.addEventListener("pointercancel", this.onUp);
-		document.addEventListener("pointerdown", this.onDocDown, true);
-		document.addEventListener("keydown", this.onKey, true);
+		this.doc = parent.doc;
+		this.doc.addEventListener("pointerdown", this.onDocDown, true);
+		this.doc.addEventListener("keydown", this.onKey, true);
 		this.ro = new ResizeObserver(() => {
 			const single = this.root.clientWidth > 0 && this.root.clientWidth < 600;
 			if (single !== this.single) {
@@ -73,8 +76,8 @@ export class WeekCalendar {
 		window.removeEventListener("pointermove", this.onMove);
 		window.removeEventListener("pointerup", this.onUp);
 		window.removeEventListener("pointercancel", this.onUp);
-		document.removeEventListener("pointerdown", this.onDocDown, true);
-		document.removeEventListener("keydown", this.onKey, true);
+		this.doc.removeEventListener("pointerdown", this.onDocDown, true);
+		this.doc.removeEventListener("keydown", this.onKey, true);
 		this.ro.disconnect();
 		this.blockBar?.remove();
 		this.root.remove();
@@ -141,7 +144,7 @@ export class WeekCalendar {
 		}
 		this.empty.toggleClass("is-shown", this.model.blocks.length === 0);
 		const days = this.days();
-		this.grid.style.gridTemplateColumns = this.single ? "56px minmax(0, 1fr)" : "56px repeat(7, minmax(64px, 1fr))";
+		this.grid.classList.toggle("is-single", this.single);
 
 		this.grid.createDiv("pr-cal-corner");
 		for (const d of days) {
@@ -269,7 +272,7 @@ export class WeekCalendar {
 	// ---------- gestures ----------
 
 	private colAt(x: number, y: number): HTMLElement | null {
-		const hit = document.elementFromPoint(x, y);
+		const hit = this.root.doc.elementFromPoint(x, y);
 		return (hit?.closest("[data-day-col]") as HTMLElement | null) ?? null;
 	}
 
