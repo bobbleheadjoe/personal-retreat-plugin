@@ -1,4 +1,4 @@
-import { App, MarkdownRenderChild, Notice, Plugin, TAbstractFile } from "obsidian";
+import { App, MarkdownRenderChild, Notice, Plugin, PluginSettingTab, Setting, TAbstractFile } from "obsidian";
 import { PluginData, mergeData } from "./src/data";
 import { WHEEL_BLOCK, chartLabels, toScore } from "./src/note";
 import { WHEEL_AREAS, quarterFor, quarterName } from "./src/state";
@@ -20,6 +20,7 @@ export default class PersonalRetreatPlugin extends Plugin {
 		this.registerView(VIEW_TYPE, (leaf) => new RetreatView(leaf, this));
 		this.addRibbonIcon("compass", "Start my personal retreat", () => void this.start());
 		this.addCommand({ id: "start", name: "Start my personal retreat", callback: () => void this.start() });
+		this.addSettingTab(new RetreatSettingTab(this.app, this));
 		this.registerMarkdownCodeBlockProcessor(WHEEL_BLOCK, (source, el, ctx) => {
 			ctx.addChild(new WheelBlock(this.app, el, ctx.sourcePath, source));
 		});
@@ -129,5 +130,24 @@ class WheelBlock extends MarkdownRenderChild {
 		if (scores.every((s) => s === null)) {
 			box.createDiv({ cls: "pr-wheel-hint", text: "Rate each area in your retreat to fill in your wheel. The scores are saved in this note's properties." });
 		}
+	}
+}
+
+/** Mike's video of a whole Personal Retreat, start to finish. */
+const WALKTHROUGH_URL = "https://www.youtube.com/watch?v=8KGkXrdVpoI";
+
+/** The settings screen: there is nothing to set, only where to see a full retreat done. */
+class RetreatSettingTab extends PluginSettingTab {
+	constructor(app: App, plugin: PersonalRetreatPlugin) {
+		super(app, plugin);
+	}
+
+	display(): void {
+		const { containerEl } = this;
+		containerEl.empty();
+		new Setting(containerEl)
+			.setName("Watch a full retreat")
+			.setDesc("New to this? Mike walks through a whole Personal Retreat on YouTube, about an hour.")
+			.addButton((b) => b.setButtonText("Watch on YouTube").setCta().onClick(() => window.open(WALKTHROUGH_URL, "_blank")));
 	}
 }
