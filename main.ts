@@ -1,4 +1,5 @@
-import { App, MarkdownRenderChild, Notice, Plugin, PluginSettingTab, Setting, TAbstractFile } from "obsidian";
+import { App, MarkdownRenderChild, Notice, Plugin, PluginSettingTab, TAbstractFile } from "obsidian";
+import type { Setting, SettingDefinitionItem } from "obsidian";
 import { PluginData, mergeData } from "./src/data";
 import { WHEEL_BLOCK, chartLabels, toScore } from "./src/note";
 import { WHEEL_AREAS, quarterFor, quarterName } from "./src/state";
@@ -142,12 +143,15 @@ class RetreatSettingTab extends PluginSettingTab {
 		super(app, plugin);
 	}
 
-	display(): void {
-		const { containerEl } = this;
-		containerEl.empty();
-		new Setting(containerEl)
-			.setName("Watch a full retreat")
-			.setDesc("New to this? Mike walks through a whole Personal Retreat on YouTube, about an hour.")
-			.addButton((b) => b.setButtonText("Watch on YouTube").setCta().onClick(() => window.open(WALKTHROUGH_URL, "_blank")));
+	getSettingDefinitions(): SettingDefinitionItem[] {
+		return [
+			{
+				name: "Watch a full retreat",
+				desc: "New to this? Mike walks through a whole Personal Retreat on YouTube, about an hour.",
+				render: (setting: Setting) => {
+					setting.addButton((b) => b.setButtonText("Watch on YouTube").setCta().onClick(() => window.open(WALKTHROUGH_URL, "_blank")));
+				},
+			},
+		];
 	}
 }

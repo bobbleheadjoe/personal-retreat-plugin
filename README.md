@@ -51,8 +51,8 @@ Everything stays in your vault. The plugin never sends anything anywhere; Send t
 
 **By hand:**
 
-1. Download `personal-retreat-0.1.0.zip` from the [latest release](https://github.com/bobbleheadjoe/personal-retreat-plugin/releases/latest).
-2. Unzip it into your vault's `.obsidian/plugins/` folder, so you end up with `.obsidian/plugins/personal-retreat/`.
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/bobbleheadjoe/personal-retreat-plugin/releases/latest).
+2. Put the three files in a new folder in your vault at `.obsidian/plugins/personal-retreat/`.
 3. Turn on **Personal Retreat** in Settings → Community plugins.
 
 ## About

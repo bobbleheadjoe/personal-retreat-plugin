@@ -1,8 +1,8 @@
 {
 	"id": "personal-retreat",
 	"name": "Personal Retreat",
-	"version": "0.1.3",
-	"minAppVersion": "1.7.2",
+	"version": "0.1.4",
+	"minAppVersion": "1.13.0",
 	"description": "Your quarterly Personal Retreat, step by step: 8 steps with timers, a Wheel of Life chart, goals and an Ideal Week calendar, saved to a retreat note as you go.",
 	"author": "Mike Schmitz",
 	"authorUrl": "https://practicalpkm.com",
