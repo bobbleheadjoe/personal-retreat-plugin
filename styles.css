@@ -19,7 +19,7 @@
 }
 
 .pr-root .is-hidden {
-	display: none !important;
+	display: none;
 }
 
 .pr-gradient {
@@ -47,9 +47,15 @@ a.pr-quiet:hover {
 	color: var(--text-muted);
 }
 
+/* A plain text button: these selectors outrank Obsidian's own button, hover and focus styles. */
+button.pr-link:not(.clickable-icon),
+button.pr-link:hover,
+button.pr-link:focus-visible {
+	background: none;
+	box-shadow: none;
+}
+
 .pr-link {
-	background: none !important;
-	box-shadow: none !important;
 	border: none;
 	padding: 0;
 	height: auto;
@@ -364,7 +370,7 @@ a.pr-quiet:hover {
 }
 
 /* Step 2: journal */
-.pr-two:has(.pr-watch) {
+.pr-two.pr-two-watch {
 	grid-template-columns: 320px minmax(0, 1fr);
 }
 
@@ -515,7 +521,7 @@ a.pr-quiet:hover {
 	.pr-two,
 	.pr-two-wheel,
 	.pr-two-goal,
-	.pr-two:has(.pr-watch) {
+	.pr-two.pr-two-watch {
 		grid-template-columns: minmax(0, 1fr);
 	}
 	.pr-body,

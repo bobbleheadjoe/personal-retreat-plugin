@@ -675,7 +675,7 @@ export class RetreatView extends ItemView {
 	}
 
 	private drawJournal(body: HTMLElement) {
-		const grid = body.createDiv("pr-two");
+		const grid = body.createDiv("pr-two pr-two-watch");
 		const left = grid.createDiv("pr-watch");
 		left.createDiv({ cls: "pr-caps", text: "As you review, watch for:" });
 		const ul = left.createEl("ul");
