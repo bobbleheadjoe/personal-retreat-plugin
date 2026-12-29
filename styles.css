@@ -14,6 +14,8 @@
 	max-width: 1080px;
 	margin: 0 auto;
 	padding: 12px 28px 36px;
+	/* On a phone, Obsidian's floating bar sits over the bottom of the pane: leave it the room it asks for. */
+	padding-bottom: max(36px, var(--view-bottom-spacing, 0px));
 	display: flex;
 	flex-direction: column;
 }
@@ -518,6 +520,15 @@ button.pr-link:focus-visible {
 
 /* Two columns become one in a narrow pane: stacked at full size, and the pane scrolls. */
 @container pr (max-width: 760px) {
+	/* The page grows with a long step, so the space under the Previous and Next buttons scrolls with them. */
+	.pr-root {
+		height: auto;
+		min-height: 100%;
+	}
+	.pr-screen {
+		flex: 1 0 auto;
+		min-height: auto;
+	}
 	.pr-two,
 	.pr-two-wheel,
 	.pr-two-goal,

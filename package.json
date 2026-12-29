@@ -1,6 +1,6 @@
 {
 	"name": "personal-retreat",
-	"version": "0.1.5",
+	"version": "0.1.6",
 	"description": "Your quarterly Personal Retreat inside Obsidian: the 8 steps with timers, a Wheel of Life chart and an Ideal Week calendar, saved to a retreat note as you go.",
 	"main": "main.js",
 	"scripts": {
